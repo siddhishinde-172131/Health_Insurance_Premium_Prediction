@@ -1,7 +1,9 @@
 # Health Insurance Premium Prediction
 
 ## Project Overview
-This project predicts health insurance premiums using Machine Learning regression algorithms. It uses customer information such as age, weight, BMI, insurance cover, and policy duration to estimate the premium.
+This project predicts health insurance premiums using Machine Learning techniques. It uses customer-related input features and a trained Random Forest model to estimate the premium.
+
+The project includes a Flask API for backend predictions and a Streamlit web application for user interaction.
 
 ## Technologies Used
 - Python
@@ -10,55 +12,97 @@ This project predicts health insurance premiums using Machine Learning regressio
 - Scikit-learn
 - Flask
 - Streamlit
-- Joblib
+- Jupyter Notebook
 
-## Machine Learning Algorithms
-1. Linear Regression
-2. K-Nearest Neighbors (KNN)
-3. Decision Tree Regressor
-4. Random Forest Regressor
+## Machine Learning Models
+The following regression models were trained and evaluated:
+- Linear Regression
+- K-Nearest Neighbors (KNN)
+- Decision Tree Regressor
+- Random Forest Regressor
 
-## Model Evaluation
-The models were evaluated using:
-- MAE
-- MSE
-- RMSE
-- R² Score
+**Best Model:** Tuned Random Forest Regressor
 
-The tuned Random Forest model achieved an R² score of approximately 95.40% on the test dataset.
+## Model Performance
+
+| Metric | Score |
+|---|---:|
+| MAE | 710.02 |
+| MSE | 802366.68 |
+| RMSE | 895.75 |
+| R² Score | 0.9540 |
 
 ## Project Structure
+
 ```text
 Health_Insurance_Premium_Prediction/
-├── dataset/
+├── Dataset/
 ├── notebooks/
+│   ├── EDA.ipynb
+│   └── Model_Training.ipynb
 ├── models/
+│   └── best_model.pkl
 ├── backend/
+│   ├── app.py
+│   └── test_api.py
 ├── frontend/
-└── README.md
+│   └── streamlit_app.py
+├── report/
+│   └── Project_Report.docx
+├── README.md
+├── requirements.txt
+└── .gitignore
 ```
 
-## How to Run the Project
+## Installation and Setup
 
-### 1. Install dependencies
+### 1. Clone the repository
+
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn flask streamlit requests joblib
+git clone https://github.com/siddhishinde-172131/Health_Insurance_Premium_Prediction.git
 ```
 
-### 2. Start Flask backend
+### 2. Open the project folder
+
+```bash
+cd Health_Insurance_Premium_Prediction
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run Flask Backend
+
 ```bash
 cd backend
 python app.py
 ```
 
-### 3. Start Streamlit frontend
-Open another terminal from the main project folder:
+### 5. Run Streamlit Frontend
+
+Open another terminal in the main project folder and run:
+
 ```bash
 python -m streamlit run frontend/streamlit_app.py
 ```
 
-## Project Output
-The application accepts user details and predicts the estimated health insurance premium.
+## Features
+- Data analysis and visualization
+- Data preprocessing
+- Machine Learning model training
+- Hyperparameter tuning
+- Model evaluation
+- Flask REST API
+- Interactive Streamlit interface
+- Premium prediction based on user inputs
 
-## Note
-This project uses a synthetic dataset for educational and demonstration purposes. Predictions are not actual insurance quotations.
+## Dataset Note
+The project uses a synthetic dataset for educational and demonstration purposes. Predictions are not actual insurance quotes.
+
+## Author
+**Siddhi Shinde**
+
+GitHub: [siddhishinde-172131](https://github.com/siddhishinde-172131)
